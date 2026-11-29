@@ -62,7 +62,9 @@ int main() {
 
             if (dist[nx][ny] != 0)
                 continue;
-
+/*BFS에서는 모든 간선의 가중치가 동일할 경우, 처음 방문했을 때의 거리가 반드시 최단 거리이므로 
+다시 방문하여 dist를 갱신할 필요가 없다.
+*/
             dist[nx][ny] = dist[x][y] + 1;
 
             q.push({nx, ny});
