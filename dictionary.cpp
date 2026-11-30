@@ -48,7 +48,7 @@ struct Trie {
                 node.push_back({});
 
                 // 길이가 2 이상인 문자열만 집계
-                if (cur != 0)
+                if (cur != 0)//노드 0은 루트노드임. 시작점 같은 느낌.
                     cnt[c]++;
             }
 
@@ -58,12 +58,12 @@ struct Trie {
 
     long long size() {
         return node.size() - 1;
-    }
+    }//루트는 빈 노드이므로 prefix에 미포함
 
     void clear() {
         node.clear();
         node.push_back({});
-        fill(cnt, cnt + 26, 0);
+        fill(cnt, cnt + 26, 0);//끝위치는 초기화 범위에 포함하지 않음.
     }
 };
 
