@@ -1,0 +1,48 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+struct Meeting {
+    int s, e;
+    long long p;
+};
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N;
+    cin >> N;
+
+    vector<Meeting> A(N);
+
+    for (int i = 0; i < N; i++) {
+        cin >> A[i].s >> A[i].e >> A[i].p;
+    }
+
+    // 종료 시간 기준 오름차순 정렬
+    sort(A.begin(), A.end(), [](const Meeting& a, const Meeting& b) {
+        return a.e < b.e;
+    });
+
+    vector<int> ends(N);
+
+    for (int i = 0; i < N; i++) {
+        ends[i] = A[i].e;
+    }
+
+    vector<long long> dp(N + 1, 0);
+
+    for (int i = 1; i <= N; i++) {
+        int j = upper_bound(
+            ends.begin(),
+            ends.begin() + i - 1,
+            A[i - 1].s
+        ) - ends.begin();
+
+        dp[i] = max(dp[i - 1], dp[j] + A[i - 1].p);
+    }
+
+    cout << dp[N] << '\n';
+
+    return 0;
+}
