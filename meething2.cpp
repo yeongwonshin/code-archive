@@ -83,7 +83,7 @@ int main() {
     // 5. 2차원 DP 배열 생성
     vector<vector<long long>> dp(
         N + 1, vector<long long>(K + 1, NEG)
-    );
+    );//dp[i][k]:처음 i개의 회의 중 정확히 k개를 선택했을 때 얻을 수 있는 최대 이익
 
     // 회의를 0개 선택했을 때 이익은 0
     for (int i = 0; i <= N; i++) {
