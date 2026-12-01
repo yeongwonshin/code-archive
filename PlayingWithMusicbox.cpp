@@ -1,0 +1,76 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int N, K;
+string S;
+vector<int> pi;
+
+bool check(int limit) {
+    int cnt = 1;
+    int start = 0;
+    int len = 1;
+
+    pi[0] = 0;
+
+    for (int i = 1; i < N; i++) {
+
+        int j = pi[len - 1];
+
+        // KMP 실패 함수 계산
+        while (j > 0 && S[i] != S[start + j]) {
+            j = pi[j - 1];
+        }
+
+        if (S[i] == S[start + j]) {
+            j++;
+        }
+
+        pi[len] = j;
+        len++;
+
+        // 현재 구간의 최소 반복 패턴 길이
+        int period = len - pi[len - 1];
+
+        // 허용된 패턴 길이를 초과하면 구간 분할
+        if (period > limit) {
+            cnt++;
+
+            start = i;
+            len = 1;
+            pi[0] = 0;
+
+            if (cnt > K)
+                return false;
+        }
+    }
+
+    return true;
+}
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    cin >> N >> K;
+    cin >> S;
+
+    pi.resize(N);
+
+    int l = 1;
+    int r = N;
+
+    while (l < r) {
+        int mid = l + (r - l) / 2;
+
+        if (check(mid)) {
+            r = mid;
+        }
+        else {
+            l = mid + 1;
+        }
+    }
+
+    cout << l << '\n';
+
+    return 0;
+}
