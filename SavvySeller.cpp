@@ -39,8 +39,8 @@ int main() {
             A[i - 1].s
         ) - ends.begin();
 
-        dp[i] = max(dp[i - 1], dp[j] + A[i - 1].p);
-    }
+        dp[i] = max(dp[i- 1], dp[j] + A[i - 1].p);
+    }//i개의 회의를 선택했을 때 얻는 최대 이익
 
     cout << dp[N] << '\n';
 
