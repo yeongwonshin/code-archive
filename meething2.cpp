@@ -44,7 +44,7 @@ using namespace std;
 struct Meeting {
     long long s, e, r, p;
     long long ready;
-};
+};//ready=e+r
 
 int main() {
     ios::sync_with_stdio(false);
