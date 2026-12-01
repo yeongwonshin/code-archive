@@ -37,7 +37,7 @@ int main() {
             ends.begin(),
             ends.begin() + i - 1,
             A[i - 1].s
-        ) - ends.begin();
+        ) - ends.begin();//upperbound로 가져온 인덱스가 s값 이하인 원소의 개수
 //j: 현재 회의를 선택했을 때 이전에 계산해둔 dp중 어느 것을 가져와야하는지 결정하는 변수
 //어느 dp값까지는 현재의 미팅과 충돌없이 가져올 수 있는지
         dp[i] = max(dp[i- 1], dp[j] + A[i - 1].p);
