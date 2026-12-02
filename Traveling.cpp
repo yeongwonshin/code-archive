@@ -23,16 +23,20 @@
 #include <algorithm>
 
 using namespace std;
-
+//비트마스킹 + DP
+//완전탐색으로 해결하려면 너무 많이 시간소요. 따라서 비트마스킹 DP사용
 int travelling(int N, const vector<vector<int>> &cost_graph) {
-    const long long INF = 1LL<<60;
-    int FULL = (1<<N)-1;
+    const long long INF = 1LL<<60;//아직 도달치 못했음을 나타냄.
+    int FULL = (1<<N)-1;//모든 국가 방문한 상태.
     vector<vector<long long>> dp(1<<N, vector<long long>(N, INF));
-    dp[1][0]=0;
+   //dp[mask][i]: mask에 해당하는 국가는 모두 방문했고, 현재 i+1번 국가일 때의 최소 누적 비용
+    dp[1][0]=0;//i=0: 현재 위치는 1번 국가
     for(int mask=1;mask<=FULL;mask++){
         for(int i =0;i<N;i++){
             if(dp[mask][i]==INF) continue;
-            for(int j=0;j<N;j++){
+    //dp[1][2]: 1번 국가만 방문했는데, 현재 3번 국가에 있다-->말이 안되므로 INF가 그대로 저장
+    //dp[6][2]: 1번 국가에서 출발한 건데, mask상에는 1이 선택되지 않음. 따라서 해당 상태는 도달 불가.
+    for(int j=0;j<N;j++){
                 if(mask&(1<<j))continue;
                 int nextMask = mask|(1<<j);
                 dp[nextMask][j]=min(dp[nextMask][j], dp[mask][i]+cost_graph[i][j]);
