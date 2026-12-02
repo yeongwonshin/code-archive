@@ -1,26 +1,22 @@
 /*Travelling
-There are 
-N
-N countries numbered from 
-1
-1 to 
-N
-N, and there are roads connecting some of these countries. A student is planning a round trip starting from one of these countries, visiting all 
-N
-N countries exactly once, and then returning to the starting country.
+문제
+1번부터 N번까지 번호가 매겨진 N개의 국가가 있다. 국가 사이에는 이동할 수 있는 도로가 존재한다.
 
-However, the effort (or cost) required to pass through the immigration checkpoints between countries varies, and the cost is not symmetric (i.e., the cost from country 
-A
-A to country 
-B
-B may differ from the cost from country 
-B
-B to country 
-A
-A). The student wants to minimize the total effort (or cost) required for this round trip.
+한 학생이 어느 한 국가에서 출발하여 모든 국가를 정확히 한 번씩 방문한 뒤, 다시 출발한 국가로 돌아오는 여행을 계획하고 있다.
 
-Write a program to calculate the minimum cost of completing the round trip.
+그러나 국가 사이를 이동할 때 출입국 심사에 필요한 비용이 서로 다르다. 또한 이동 비용은 대칭적이지 않다. 즉, 국가 A에서 국가 B로 이동하는 비용과 국가 B에서 국가 A로 이동하는 비용은 서로 다를 수 있다.
 
+학생은 모든 국가를 방문하고 출발 국가로 돌아오는 데 필요한 총비용을 최소화하고자 한다.
+
+국가의 수 N과 각 국가 사이의 이동 비용이 주어졌을 때, 모든 국가를 정확히 한 번씩 방문하고 출발 국가로 돌아오는 데 필요한 최소 비용을 구하는 프로그램을 작성하시오.
+입력
+첫 번째 줄에 국가의 수 N이 주어진다.
+
+두 번째 줄부터 N개의 줄에 걸쳐 각 국가 사이의 이동 비용을 나타내는 N×N 행렬이 주어진다.
+
+행렬의 i번째 행, j번째 열에 있는 정수는 i번 국가에서 j번 국가로 이동하는 비용을 의미한다.
+출력
+모든 국가를 정확히 한 번씩 방문한 뒤 출발 국가로 돌아오는 데 필요한 최소 비용을 출력한다.
 */
 #include <iostream>
 #include <vector>
