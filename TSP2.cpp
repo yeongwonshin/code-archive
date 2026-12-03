@@ -99,7 +99,7 @@ long long travelling(
                 continue;
 
             int returnTime = t + time_graph[i][0];
-
+//1번 국가는 처음부터 시각 0에 출발하는 국가이면서, 마지막에 돌아와야 하는 국가이기 때문에 별도의 시간 구간을 입력받지 않도록 설계한 거야.
             if (returnTime > H)
                 continue;
 
