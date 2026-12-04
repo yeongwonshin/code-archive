@@ -141,12 +141,7 @@ int main() {
         // 할인권을 아직 사용하지 않은 경우
         if (dp[FULL][u][0] != INF) {
 
-            // 할인권을 사용하지 않고 복귀
-            ans = min(
-                ans,
-                dp[FULL][u][0] + W[u][0]
-            );
-
+       
             // 마지막 이동에서 할인권 사용
             ans = min(
                 ans,
