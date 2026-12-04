@@ -78,7 +78,9 @@ int main() {
 
     vector<string> words(n);
     bool single[26] = {};
-
+//길이가 1인 기초 어휘가 존재하는지 여부를 체크
+//prefix +suffix로 만든 단어는 최소 길이 2 이상인데, 한 글자인 기초 어휘도 사전에 넣기
+//위해 single로 구별을 해주는 거임.
     int totalLength = 0;
 
     for (int i = 0; i < n; i++) {
@@ -90,7 +92,8 @@ int main() {
     }
 
     Trie trie(totalLength + 1);
-
+//totalLength + 1을 capacity로 전달하는 이유는 Trie에서 생성될 수 있는 최대 노드 개수가
+//모든 문자열의 길이 합 + 루트 노드 1개이기 때문이다.
     // 1. Prefix Trie 생성
     for (const string& s : words)
         trie.insert(s);
@@ -99,6 +102,7 @@ int main() {
     long long prefixCnt[26];
 
     copy(trie.cnt, trie.cnt + 26, prefixCnt);
+//trie.cnt배열의 원소 26개를 prefixCnt배열에 복사
 
     // 2. 기존 Trie 초기화
     trie.clear();
