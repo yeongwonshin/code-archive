@@ -30,11 +30,12 @@ using namespace std;
 
 struct Trie {
     vector<array<int, 26>> node;
-    long long cnt[26] = {};
+    long long cnt[26] = {};//0으로 초기화
+    //cnt[c]: 길이가 2 이상이고 c로 끝나는 서다 prefix의 개수
 
     Trie(int capacity) {
         node.reserve(capacity);
-        node.push_back({});
+        node.push_back({});//기존 node 0으로 모두 초기화(행 하나짜리)
     }
 
     void insert(const string& s) {
@@ -43,12 +44,13 @@ struct Trie {
         for (char ch : s) {
             int c = ch - 'a';
 
-            if (node[cur][c] == 0) {
-                node[cur][c] = node.size();
-                node.push_back({});
+            if (node[cur][c] == 0) {//자식노드가 없다면
+                node[cur][c] = node.size();//몇 번째 노드인지
+                node.push_back({});//모든 원소가 0으로 초기화된 새로운 행 추가
 
                 // 길이가 2 이상인 문자열만 집계
                 if (cur != 0)//노드 0은 루트노드임. 시작점 같은 느낌.
+//cur!=0이면 이미 최소 한 개의 문자를 처리했음을 의미하고 여기에 새로운 문자 하나 추가하므로 문자열 길이는 최소 2
                     cnt[c]++;
             }
 
@@ -126,3 +128,42 @@ int main() {
 
     return 0;
 }
+/*struct Trie {
+    vector<vector<int>> node =
+        vector<vector<int>>(1, vector<int>(26));
+
+    long long cnt[26] = {};
+
+    Trie(int capacity) {
+        node.reserve(capacity);
+    }
+
+    void insert(const string& s) {
+        int cur = 0;
+
+        for (char ch : s) {
+            int c = ch - 'a';
+
+            if (node[cur][c] == 0) {
+                node[cur][c] = node.size();
+                node.push_back(vector<int>(26));
+
+                if (cur != 0)
+                    cnt[c]++;
+            }
+
+            cur = node[cur][c];
+        }
+    }
+
+    long long size() {
+        return node.size() - 1;
+    }
+
+    void clear() {
+        node.clear();
+        node.push_back(vector<int>(26));
+        fill(cnt, cnt + 26, 0);
+    }
+};
+*/
