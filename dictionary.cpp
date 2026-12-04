@@ -63,7 +63,7 @@ struct Trie {
     }//루트는 빈 노드이므로 prefix에 미포함
 
     void clear() {
-        node.clear();
+        node.clear();//모든 노드(행) 제거
         node.push_back({});
         fill(cnt, cnt + 26, 0);//끝위치는 초기화 범위에 포함하지 않음.
     }
