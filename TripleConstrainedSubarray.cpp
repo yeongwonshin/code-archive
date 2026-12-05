@@ -117,3 +117,110 @@ int main() {
 
     return 0;
 }
+/*
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N, K;
+    cin >> N >> K;
+
+    int L1, R1, L2, R2;
+    cin >> L1 >> R1 >> L2 >> R2;
+
+    vector<long long> preA(N + 1, 0);
+    vector<long long> preB(N + 1, 0);
+    vector<long long> preC(N + 1, 0);
+
+    long long x;
+
+    for (int i = 1; i <= N; i++) {
+        cin >> x;
+        preA[i] = preA[i - 1] + x;
+    }
+
+    for (int i = 1; i <= N; i++) {
+        cin >> x;
+        preB[i] = preB[i - 1] + x;
+    }
+
+    for (int i = 1; i <= N; i++) {
+        cin >> x;
+        preC[i] = preC[i - 1] + x;
+    }
+
+    int M = N - K + 1;
+
+    deque<pair<int, long long>> dqA;
+    deque<pair<int, long long>> dqAB;
+
+    long long ans = LLONG_MIN;
+
+    for (int c = 1; c <= M; c++) {
+
+        int b = c - L2;
+        int a = b - L1;
+
+        // 1. 범위를 벗어난 A 제거
+        while (!dqA.empty() &&
+               dqA.front().first < b - R1) {
+            dqA.pop_front();
+        }
+
+        // 2. 새로운 A 추가
+        if (a >= 1) {
+            long long sumA =
+                preA[a + K - 1] - preA[a - 1];
+
+            while (!dqA.empty() &&
+                   dqA.back().second <= sumA) {
+                dqA.pop_back();
+            }
+
+            dqA.push_back({a, sumA});
+        }
+
+        // 3. 범위를 벗어난 A+B 제거
+        while (!dqAB.empty() &&
+               dqAB.front().first < c - R2) {
+            dqAB.pop_front();
+        }
+
+        // 4. 새로운 A+B 추가
+        if (b >= 1 && !dqA.empty()) {
+            long long sumB =
+                preB[b + K - 1] - preB[b - 1];
+
+            long long sumAB =
+                dqA.front().second + sumB;
+
+            while (!dqAB.empty() &&
+                   dqAB.back().second <= sumAB) {
+                dqAB.pop_back();
+            }
+
+            dqAB.push_back({b, sumAB});
+        }
+
+        // 5. A+B+C의 최댓값 계산
+        if (!dqAB.empty()) {
+            long long sumC =
+                preC[c + K - 1] - preC[c - 1];
+
+            ans = max(ans,
+                      dqAB.front().second + sumC);
+        }
+    }
+
+    if (ans == LLONG_MIN)
+        cout << -1 << '\n';
+    else
+        cout << ans << '\n';
+
+    return 0;
+}
+
+*/
