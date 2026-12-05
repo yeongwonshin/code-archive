@@ -6,6 +6,9 @@ const long long NEG = -(1LL << 60);
 
 // 이전 단계 DP와 현재 부분 배열 합을 이용하여
 // 다음 단계 DP 계산
+//dpA[a]: A의 시작 위치가 정확히 a일 때의 합
+//dpB[b]: B의 시작 위치가 정확히 b일 때 A와 B의 최대합
+//dbC[c]: C의 시작 위치가 정확히 c일 때 A, B, C의 최대합
 vector<long long> solve(
     const vector<long long>& prev,
     const vector<long long>& sum,
