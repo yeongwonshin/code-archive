@@ -64,7 +64,7 @@ int main() {
         prefixB[i] = prefixB[i - 1] + B[i];
     }
 
-    int M = N - K + 1;
+    int M = N - K + 1; 길이가 k인 연속 부분 배열 만들 수 있는 시작 위치의 개수
 
     vector<long long> sumA(M + 1);
     vector<long long> sumB(M + 1);
