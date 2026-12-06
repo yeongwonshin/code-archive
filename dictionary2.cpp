@@ -217,7 +217,11 @@ int main() {
 
     ll ans = countPairs(words, k - 1, totalLength)
            - countPairs(words, k, totalLength);
-
+/*왜 int d자리에 k-1를 넣나?: 유효 분할이 K개 이상 존재하려면 K-1칸 떨어진 
+ 유효한 분할 위치 쌍이 존재해야하니까.
+ k-1을 전달하면 유효한 분할이 K개 이상 존재하는 단어를 찾을 수 있지만, 유효한 분할이 K개보다 많은 단어는 여러 번 집계된다.
+따라서 k도 전달하여 이렇게 초과 집계된 횟수를 구한 뒤 차감하는 것이다.
+*/
     cout << ans << '\n';
 
     return 0;
