@@ -129,7 +129,7 @@ struct Trie {
         cur = node[cur][c];//cur을 다음 노드로 이동
 
         return created;//새로운 노드가 생성되었는지 체크
-    }
+    }//바로 위의 cur갱신을 반영하기 전의 created값이다
 
     void clear() {
         node.clear();
@@ -156,10 +156,10 @@ ll countPairs(const vector<string>& words,
 
             // 새로운 Prefix이며 길이가 d보다 큰 경우
             if (trie.extend(cur, s[i]) && i + 1 > d) {
-
+//i+1: prefix길이. 중복 문자열 제하더라도 prefix에 최소 한 글자는 남아야하니까 i+1>d 
                 // Prefix의 마지막 d개 문자
                 string t = s.substr(i + 1 - d, d);
-
+//substr(시작 인덱스, 추출 문자 개수)
                 freq[t]++;
             }
         }
@@ -188,6 +188,8 @@ ll countPairs(const vector<string>& words,
                 auto it = freq.find(t);
 
                 if (it != freq.end())
+    //find()는 해당 키를 찾지 못하면 freq.end()를 반환한다. 
+    //따라서 키가 존재할 때만 it->second에 접근해야 한다.     
                     result += it->second;
             }
         }
