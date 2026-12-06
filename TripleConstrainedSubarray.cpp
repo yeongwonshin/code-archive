@@ -42,7 +42,7 @@ vector<long long> solve(
         // 3. 현재 범위의 최댓값을 이용하여 DP 계산
         if (!dq.empty()) {
             dp[i] = prev[dq.front()] + sum[i];
-        }
+        }//prev[dq.front()]자체가 이미 유효 범위 내 최댓값이므로 max를 굳이 안쓴것
     }
 
     return dp;
