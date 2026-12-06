@@ -116,7 +116,7 @@ void build(int node, int start, int end) {
 void update(int node, int start, int end,
             int idx, ll value) {
 
-    if (start == end) {
+    if (start == end) {//리프 노드에 도달했는지 여부 체크
         arr[idx] = value;
         tree[node] = makeNode(value);
         return;
