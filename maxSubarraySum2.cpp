@@ -141,7 +141,7 @@ void update(int node, int start, int end,
 // 구간 질의
 Node query(int node, int start, int end,
            int l, int r) {
-
+//node:현재 탐색 중인 노드 번호
     // 현재 구간이 탐색 구간에 완전히 포함
     if (l <= start && end <= r) {
         return tree[node];
