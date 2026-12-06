@@ -115,7 +115,7 @@ void build(int node, int start, int end) {
 // 특정 원소 변경
 void update(int node, int start, int end,
             int idx, ll value) {
-
+//idx: 변경하려는 원본 배열의 인덱스
     if (start == end) {//리프 노드에 도달했는지 여부 체크
         arr[idx] = value;
         tree[node] = makeNode(value);
