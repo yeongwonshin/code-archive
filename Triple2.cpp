@@ -59,7 +59,7 @@ vector<ll> finish(
             cand[q] = best[q] - pre[q];
         }
     }
-
+//q: 시작 위치 바로 앞의 인덱스, i: 종료 위치, i-q: 부분배열의 길이
     // 길이 제한을 만족하는 cand의 최댓값
     vector<ll> dp = rangeMax(
         cand, N, Kmin, Kmax
