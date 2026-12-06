@@ -126,9 +126,9 @@ struct Trie {
             node.push_back({});
         }
 
-        cur = node[cur][c];
+        cur = node[cur][c];//cur을 다음 노드로 이동
 
-        return created;
+        return created;//새로운 노드가 생성되었는지 체크
     }
 
     void clear() {
