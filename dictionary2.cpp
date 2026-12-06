@@ -156,6 +156,7 @@ ll countPairs(const vector<string>& words,
 
             // 새로운 Prefix이며 길이가 d보다 큰 경우
             if (trie.extend(cur, s[i]) && i + 1 > d) {
+//extend()를 사용하는 이유는 Trie에 새로운 Prefix를 삽입하는 동시에, 이미 집계한 Prefix인지 확인하기 위해서
 //i+1: prefix길이. 중복 문자열 제하더라도 prefix에 최소 한 글자는 남아야하니까 i+1>d 
                 // Prefix의 마지막 d개 문자
                 string t = s.substr(i + 1 - d, d);
