@@ -95,6 +95,7 @@ Node merge(const Node& L, const Node& R) {
 
 // Segment Tree 초기 구성
 void build(int node, int start, int end) {
+//node: 노드 번호, start, end: 해당 노드가 담당하는 시작 및 끝 인덱스
     if (start == end) {
         tree[node] = makeNode(arr[start]);
         return;
