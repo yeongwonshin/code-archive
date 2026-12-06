@@ -58,7 +58,7 @@ vector<ll> finish(
         if (best[q] != NEG) {
             cand[q] = best[q] - pre[q];
         }
-    }
+    }//bestB[q]: B가 q+1에서 시작할 때 선택 가능한 A의 최대 합
 //q: 시작 위치 바로 앞의 인덱스, i: 종료 위치, i-q: 부분배열의 길이
     // 길이 제한을 만족하는 cand의 최댓값
     vector<ll> dp = rangeMax(
@@ -69,7 +69,7 @@ vector<ll> finish(
     for (int i = 1; i <= N; i++) {
         if (dp[i] != NEG) {
             dp[i] += pre[i];
-        }
+        }//dpB[i]: B의 종료 위치가 정확히 i일 때 A+B의 최대 합
     }
 
     return dp;
