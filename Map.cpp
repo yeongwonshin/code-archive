@@ -110,6 +110,7 @@ using ll = long long;
 
 // key: 시작점, value: 끝점
 map<ll, ll> intervals;
+//key기준으로 자동 오름차순 정렬
 
 // 현재 존재하는 각 구간의 길이
 multiset<ll> lengths;
@@ -155,6 +156,7 @@ void add(ll l, ll r) {
 
     // 바로 이전 구간과 겹치거나 인접하는지 확인
     if (it != intervals.begin()) {
+ //만약 it가 첫 번째 원소를 가리킨다면 그보다 앞에 원소가 존재하지 않으므로 prev(it)를 호출하면 안 된다.
         auto p = prev(it);
 
         if (p->second >= l) {
