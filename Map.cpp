@@ -113,6 +113,7 @@ map<ll, ll> intervals;
 
 // 현재 존재하는 각 구간의 길이
 multiset<ll> lengths;
+//set과 다르게 중복 허용이고, 자동으로 오름차순으로 정렬된다.
 
 // 모든 구간의 길이의 합
 ll total = 0;
