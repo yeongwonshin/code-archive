@@ -149,7 +149,7 @@ map<ll, ll>::iterator eraseInterval(
 
 // 구간 추가 및 병합
 void add(ll l, ll r) {
-
+//새롭게 추가할 구간의 왼쪽에 존재하는 구간도 병합 대상인지 확인하는 코드
     // 시작점이 l 이상인 첫 번째 구간
     auto it = intervals.lower_bound(l);
 
