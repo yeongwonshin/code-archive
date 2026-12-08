@@ -173,3 +173,80 @@ int main() {
 
     return 0;
 }
+/*#include <iostream>
+#include <vector>
+#include <map>
+#include <utility>
+using namespace std;
+
+int main() {
+    ios::sync_with_stdio(false);
+    cin.tie(nullptr);
+
+    int N, X, L, R;
+    long long K;
+
+    cin >> N >> K >> X >> L >> R;
+
+    vector<long long> S(N + 1, 0);
+    vector<int> P(N + 1, 0);
+
+    // Prefix Sum
+    for (int i = 1; i <= N; i++) {
+        long long x;
+        cin >> x;
+
+        S[i] = S[i - 1] + x;
+    }
+
+    // Prefix XOR
+    for (int i = 1; i <= N; i++) {
+        int x;
+        cin >> x;
+
+        P[i] = P[i - 1] ^ x;
+    }
+
+    map<pair<long long, int>, int> freq;
+
+    long long ans = 0;
+
+    for (int r = 1; r <= N; r++) {
+
+        int in = r - L;
+
+        if (in >= 0) {
+            freq[{S[in], P[in]}]++;
+        }
+
+        int out = r - R - 1;
+
+        if (out >= 0) {
+            auto it = freq.find({S[out], P[out]});
+
+            if (it != freq.end()) {
+                it->second--;
+
+                if (it->second == 0) {
+                    freq.erase(it);
+                }
+            }
+        }
+
+        pair<long long, int> target = {
+            S[r] - K,
+            P[r] ^ X
+        };
+
+        auto it = freq.find(target);
+
+        if (it != freq.end()) {
+            ans += it->second;
+        }
+    }
+
+    cout << ans << '\n';
+
+    return 0;
+}
+*/
