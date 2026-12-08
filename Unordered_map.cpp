@@ -90,11 +90,8 @@ using namespace std;
 // pair를 unordered_map의 key로 사용하기 위한 해시 함수
 struct PairHash {
     size_t operator()(const pair<long long, int>& p) const {
-        size_t h1 = hash<long long>{}(p.first);
-        size_t h2 = hash<int>{}(p.second);
-
-        return h1 ^ (h2 + 0x9e3779b9ULL
-                        + (h1 << 6) + (h1 >> 2));
+        return hash<long long>{}(p.first)
+             ^ (hash<int>{}(p.second) << 1);
     }
 };
 
