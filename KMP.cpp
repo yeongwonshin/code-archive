@@ -53,7 +53,7 @@ int main() {
     vector<int> pi = getPi(p);
     vector<int> pos;
 
-    // KMP 문자열 탐색
+    // KMP 문자열 탐색(j: 현재까지 일치한 문자의 개수)
     for (int i = 0, j = 0; i < n; i++) {
         while (j > 0 && s[i] != p[j])
             j = pi[j - 1];
