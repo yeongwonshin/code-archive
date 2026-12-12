@@ -31,7 +31,7 @@ bool check(int limit) {
         len++;
 
         // 현재 구간의 최소 반복 패턴 길이
-        int period = len - pi[len - 1];
+        int period = len - j;
 
         // 허용된 패턴 길이를 초과하면 구간 분할
         if (period > limit) {
