@@ -75,7 +75,7 @@ int main() {
         }
     }
 
-    cout << l << '\n';
+    cout << l << '\n';//cout<<r로 써도 정답
 
     return 0;
 }
