@@ -60,7 +60,7 @@ int main() {
 
         if (s[i] == p[j]) {
             if (j == m - 1) {
-                pos.push_back(i - m + 1);
+                pos.push_back(i - m + 1);//패턴이 시작한 문자의 인덱스를 push
                 j = pi[j];
             }
             else {
