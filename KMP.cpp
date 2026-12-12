@@ -19,6 +19,7 @@ P가 정확히 K번 등장하는 S의 연속 부분 문자열의 개수를 구�
 #include <string>
 using namespace std;
 
+//j는 현재까지 일치하는 접두사와 접미사의 길이이자, 다음에 비교할 접두사 문자의 인덱스
 vector<int> getPi(const string& p) {
     int m = p.size();
     vector<int> pi(m, 0);
@@ -32,7 +33,11 @@ vector<int> getPi(const string& p) {
     }
 
     return pi;
+
 }
+/*실제 문자 비교는 본문 문자열 s와 패턴 문자열 p 사이에서 이루어지고, 
+패턴의 pi 배열은 비교에 실패했을 때만 비교 위치를 조정하는 데 사용된다.
+*/
 
 int main() {
     ios::sync_with_stdio(false);
