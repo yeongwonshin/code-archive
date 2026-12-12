@@ -76,6 +76,7 @@ int main() {
         int last = i + k - 1;
 
         int prev = (i == 0 ? -1 : pos[i - 1]);
+//포함하려는 첫 번째 패턴보다 앞에 있는 패턴의 시작 위치를 구함.
         int next = (last == cnt - 1
                     ? n - m + 1
                     : pos[last + 1]);
