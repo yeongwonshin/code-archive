@@ -21,8 +21,8 @@ bool check(int limit) {
  // KMP 실패 함수 계산
         while (j > 0 && S[i] != S[start + j]) {
             j = pi[j - 1];
-        }
-
+        }//S[i]:새롭게 추가할 문자, S[start+j]:기존 공통 접두사의 바로 다음 문자
+//새롭게 추가할 문자 S[i]가 기존 공통 접두사의 바로 다음 문자와 일치하지 않는지 검사한다
         if (S[i] == S[start + j]) {
             j++;
         }
