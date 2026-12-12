@@ -63,6 +63,7 @@ int main() {
 
     int l = 1;
     int r = N;
+//가능한 주기 길이를 나타내야하므로 1, N을 할당해야함.
 
     while (l < r) {
         int mid = l + (r - l) / 2;
