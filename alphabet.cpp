@@ -103,3 +103,61 @@ int main() {
 
     return 0;
 }
+/*#include <iostream>
+#include <string>
+#include <queue>
+using namespace std;
+
+int R, C;
+string board[21];
+
+int dx[4] = {-1, 1, 0, 0};
+int dy[4] = {0, 0, -1, 1};
+
+struct State {
+    int x, y;
+    int mask;
+    int depth;
+};
+
+int main() {
+    cin >> R >> C;
+
+    for (int i = 0; i < R; i++)
+        cin >> board[i];
+
+    queue<State> q;
+
+    q.push({0, 0, 1 << (board[0][0] - 'A'), 1});
+
+    int answer = 1;
+
+    while (!q.empty()) {
+        State cur = q.front();
+        q.pop();
+
+        if (cur.depth > answer)
+            answer = cur.depth;
+
+        for (int d = 0; d < 4; d++) {
+            int nx = cur.x + dx[d];
+            int ny = cur.y + dy[d];
+
+            if (nx < 0 || nx >= R || ny < 0 || ny >= C)
+                continue;
+
+            int alpha = board[nx][ny] - 'A';
+
+            if (!(cur.mask & (1 << alpha))) {
+                q.push({
+                    nx, ny,
+                    cur.mask | (1 << alpha),
+                    cur.depth + 1
+                });
+            }
+        }
+    }
+
+    cout << answer << '\n';
+}
+*/
