@@ -77,10 +77,11 @@ int M;
 
 // 펜윅 트리 갱신
 void update(int idx, int val) {
-    while (idx <= M) {
+    while (idx <= M) {//M: 펜윅트리 전체 원소 개수
         tree[idx] = min(tree[idx], val);
         idx += idx & -idx;
-    }
+    }//idx&-idx는 구간 크기를 나타냄. 
+    //그리고 펜윅트리는 인덱스의 LSB가 해당 노드의 크기를 의미
 }
 
 // 1번부터 idx번까지의 최솟값 반환
