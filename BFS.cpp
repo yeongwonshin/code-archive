@@ -83,10 +83,10 @@ struct Edge {
 };
 
 struct State {
-    ll cost;
-    int node;
-    int used;
-    int last;
+    ll cost;//현재까지 지불한 누적 통행료
+    int node;//현재 위치한 도시
+    int used;//현재까지 사용한 할인권 개수
+    int last;//직전 도로에서 할인권 사용했는지 여부
 
     // priority_queue를 최소 힙으로 동작하게 한다.
     bool operator<(const State& other) const {
@@ -124,7 +124,7 @@ node: 현재 도시 번호, used: 현재까지 사용한 할인권 개수, last:
     vector<array<ll, 2>> dist(
         (N + 1) * (K + 1),
         {INF, INF}
-    );
+    );//벡터행 하나당 2개의 col이 있는 거나 다름 없다. 그리고 그 모든 원소를 INF로 초기화
 
     priority_queue<State> pq;
 
