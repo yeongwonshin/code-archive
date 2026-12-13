@@ -83,7 +83,9 @@ int main() {
 
         if (cost > dist[cur])
             continue;
-
+    if (cur == E)
+        break;
+        
         for (auto [next, weight] : graph[cur]) {
             ll newDist = cost + weight;
 
