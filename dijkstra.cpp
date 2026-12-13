@@ -73,7 +73,7 @@ int main() {
     vector<int> parent(N + 1, -1);
 
     priority_queue<P, vector<P>, greater<P>> pq;
-
+//greater<P>: P의 첫번째 원소를 기준으로 비교함.
     dist[S] = 0;
     pq.push({0, S});
 
@@ -85,7 +85,7 @@ int main() {
             continue;
     if (cur == E)
         break;
-        
+
         for (auto [next, weight] : graph[cur]) {
             ll newDist = cost + weight;
 
