@@ -95,7 +95,7 @@ int query(int idx) {
 
     return ret;
 }
-
+//tree[i]:1~i까지 중 최소치
 // 각 구간의 합을 limit 이하로 제한하면서
 // 최대 K개의 구간으로 분할할 수 있는지 검사
 bool check(ll limit) {
