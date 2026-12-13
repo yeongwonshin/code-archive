@@ -139,6 +139,8 @@ node: 현재 도시 번호, used: 현재까지 사용한 할인권 개수, last:
         // 이미 더 짧은 경로가 발견된 상태라면 무시
         if (cur.cost != dist[index(cur.node, cur.used)][cur.last])
             continue;
+//cur.cost: 현재 PQ에서 꺼낸 상태에 저장된 누적 비용, 
+//dist: 해당 상태에 도달하는 경로 중 지금까지 발견한 최소 누적 비용
 
         // 다익스트라에서 목적지가 최소 힙에서
         // 처음 유효하게 꺼내졌다면 최단 비용이다.
