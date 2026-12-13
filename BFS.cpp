@@ -116,6 +116,9 @@ int main() {
     auto index = [&](int node, int used) {
         return node * (K + 1) + used;
     };
+/*이 코드는 원래 3차원 배열로 관리해야 할 
+dist[node][used][last]를 2차원 형태로 압축하여 관리하기 위한 것이다.
+node: 현재 도시 번호, used: 현재까지 사용한 할인권 개수, last: 직전 도로에서 사용했는지 여부*/
 
     // dist[index(node, used)][last]
     vector<array<ll, 2>> dist(
