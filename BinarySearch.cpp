@@ -95,13 +95,13 @@ int query(int idx) {
 
     return ret;
 }
-//tree[i]:1~i까지 중 최소치
+//펜윅 트리에 저장하는 값은 현재 위치까지 분할하는 데 필요한 최소 구간 개수
 // 각 구간의 합을 limit 이하로 제한하면서
 // 최대 K개의 구간으로 분할할 수 있는지 검사
 bool check(ll limit) {
     fill(tree.begin(), tree.end(), INF);
 
-    // dp[0] = 0
+    //pos[0]은 누적합 0에 대응됨. 필요한 구간 개수는 당연히 0개
     update(pos[0], 0);
 
     int dp = INF;
