@@ -7,8 +7,8 @@ int M, N, K;
 vector<vector<int>> field;
 vector<vector<int>> visited;
 
-vector<int> dy = {-1, 1, 0, 0};
-vector<int> dx = {0, 0, -1, 1};
+int dy[4] = {-1, 1, 0, 0};
+int dx[4] = {0, 0, -1, 1};
 
 void dfs(int y, int x) {
     visited[y][x] = 1;
