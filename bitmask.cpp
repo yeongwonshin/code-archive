@@ -48,7 +48,7 @@ int tsp(int cur, int mask) {
 
     if (ret != -1)
         return ret;
-
+//dp값이 -1이면 아직 계산되지 않은 상태
     ret = INF;
 
     for (int next = 0; next < N; next++) {
