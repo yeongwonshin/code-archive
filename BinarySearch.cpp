@@ -83,6 +83,8 @@ void update(int idx, int val) {
     }//idx&-idx는 구간 크기를 나타냄. 
     //그리고 펜윅트리는 인덱스의 LSB가 해당 노드의 크기를 의미
 }//펜윅트리의 노드 개수는 원본 배열의 원소 개수와 동일.
+//특정 인덱스의 값을 수정하면 해당 구간 포함하는 더 큰 구간들도 수정해야하니 idx를 증가
+
 
 // 1번부터 idx번까지의 최솟값 반환
 int query(int idx) {
@@ -105,7 +107,9 @@ bool check(ll limit) {
     update(pos[0], 0);
 
     int dp = INF;
-
+/*dp[i]: A[1]부터 A[i]까지 각 구간의 합이 
+limit 이하가 되도록 분할할 때 필요한 최소 구간 개수.
+*/
     for (int i = 1; i <= N; i++) {
 
         ll target = prefix[i] - limit;
@@ -138,7 +142,7 @@ int main() {
 
     A.resize(N + 1);
     prefix.resize(N + 1, 0);
-    pos.resize(N + 1);
+    pos.resize(N + 1);//트리의 인덱스 저장
 
     ll sumAbs = 0;
 
