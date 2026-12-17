@@ -109,6 +109,7 @@ bool check(ll limit) {
     int dp = INF;
 /*dp[i]: A[1]부터 A[i]까지 각 구간의 합이 
 limit 이하가 되도록 분할할 때 필요한 최소 구간 개수.
+tree에는 구간 개수(dp값)가 노드값으로 들어감. 
 */
     for (int i = 1; i <= N; i++) {
 
