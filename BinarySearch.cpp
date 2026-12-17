@@ -121,6 +121,7 @@ tree에는 구간 개수(dp값)가 노드값으로 들어감.
 
         // prefix[j] >= prefix[i] - limit을
         // 만족하는 j들의 dp[j] 중 최솟값
+    //식은 어디에서 구간을 나눌 수 있는지를 판단하는 조건
         int best = query(M - idx);
 /*main에서 pos를 원래 coord의 역순으로 배치했기에 
 check의 query에서도 M-idx로 역순 기준으로 찾는 것
