@@ -28,7 +28,7 @@ int main() {
 있도록 만드는 성질을 유지하기 때문에, S >= target이 충분한 종료 조건이 됨.
 */
 
-         __int128 limit = min(target, (__int128)N*X);
+         __int128 limit = N*X;
 //limit은 현재 가치 X인 동전을 몇 개까지 연속해서 추가할 것인지 결정하기 위한 경계값
          __int128 cnt = (limit - S + X -1)/X;
          S += cnt *X;
