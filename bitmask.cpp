@@ -66,6 +66,7 @@ int tsp(int cur, int mask) {
                  + tsp(next, nextMask);
 
         ret = min(ret, cost);
+//ret이 더 작다면 새롭게 탐색한 경로 선택하지 않고 기존 최소 비용 유지.
     }
 
     return ret;
