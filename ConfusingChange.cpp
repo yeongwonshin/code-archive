@@ -17,7 +17,7 @@ int main() {
          return 0;
     }
     ans = N;
-    __int128 S = N;
+    __int128 S = N;//준비한 동전 가치 총합
     __int128 target = (__int128)N *M;
     
     while(S < target){
