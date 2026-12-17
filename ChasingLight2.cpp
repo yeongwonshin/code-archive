@@ -36,6 +36,7 @@ ll dfs(int i) {
     }
 
     return memo[i] = best;
+    //여기서 memmo[i]를 빼고 return best;로 하면 메모이제이션이 작동하지 않음.
 }
 
 int main() {
