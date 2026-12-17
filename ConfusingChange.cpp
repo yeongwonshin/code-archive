@@ -31,6 +31,7 @@ int main() {
          __int128 limit = N*X;
 //limit은 현재 가치 X인 동전을 몇 개까지 연속해서 추가할 것인지 결정하기 위한 경계값
          __int128 cnt = (limit - S + X -1)/X;
+//(limit-S)/X 값을 올림함.
          S += cnt *X;
          ans+=(long long)cnt;
     }
