@@ -78,7 +78,7 @@ int main() {
     cin >> N;
 
     W.assign(N, vector<int>(N));
-
+//W.resize(N, vector<int>(N));로 써도 됨.
     for (int i = 0; i < N; i++) {
         for (int j = 0; j < N; j++) {
             cin >> W[i][j];
