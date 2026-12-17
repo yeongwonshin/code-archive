@@ -1,4 +1,5 @@
 
+//bitmask2.cpp와 동일한 문제이지만, 풀이가 다름
 #include <bits/stdc++.h>
 using namespace std;
 
