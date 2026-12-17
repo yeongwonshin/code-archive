@@ -20,7 +20,7 @@ ll dist(const Light& a, const Light& b) {
 
 ll dfs(int i) {
     // 이미 계산한 결과가 있으면 재사용
-    ll &best = memo[i];
+    ll &best = memo[i];//memo에 크기 할당치 않고, 전역에 선언만 했어도 괜찮.
     if(best!=-1)return best;
     best =0;
     for (int j = i + 1; j < N; j++) {
