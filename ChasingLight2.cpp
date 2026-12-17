@@ -20,10 +20,9 @@ ll dist(const Light& a, const Light& b) {
 
 ll dfs(int i) {
     // 이미 계산한 결과가 있으면 재사용
-    if (memo[i] != -1) return memo[i];
-
-    ll best = 0;
-
+    ll &best = memo[i];
+    if(best!=-1)return best;
+    best =0;
     for (int j = i + 1; j < N; j++) {
         ll arrival = lights[i].e + dist(lights[i], lights[j]);
 
@@ -35,8 +34,7 @@ ll dfs(int i) {
         best = max(best, gain + dfs(j));
     }
 
-    return memo[i] = best;
-    //여기서 memmo[i]를 빼고 return best;로 하면 메모이제이션이 작동하지 않음.
+    return best;
 }
 
 int main() {
