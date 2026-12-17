@@ -164,6 +164,7 @@ int main() {
     tree.resize(M + 1, INF);
 
     // 좌표를 역순으로 부여
+//prefix[i]를 펜윅 트리에서 사용할 인덱스로 변환하는 과정
     for (int i = 0; i <= N; i++) {
         int idx = lower_bound(
             coord.begin(), coord.end(), prefix[i]
