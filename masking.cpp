@@ -45,6 +45,66 @@ struct Node {
     unsigned int mask;
 };
 
+int N, n1, n2;
+ll K;
+ll A[35];
+
+vector<Node> right;
+
+unsigned int answerLeft;
+unsigned int answerRight;
+
+// 오른쪽 부분의 모든 부호 조합 생성
+void dfsRight(int i, ll sum, unsigned int mask) {
+    if (i == n2) {
+        right.push_back({sum, mask});
+        return;
+    }
+
+    // - 부호 선택
+    dfsRight(i + 1, sum - A[n1 + i], mask);
+
+    // + 부호 선택
+    dfsRight(i + 1, sum + A[n1 + i], mask | (1u << i));
+}
+
+// 왼쪽 부분의 부호 조합 생성 및 정답 탐색
+bool dfsLeft(int i, ll sum, unsigned int mask) {
+    if (i == n1) {
+        ll need = K - sum;
+
+        auto it = lower_bound(
+            right.begin(),
+            right.end(),
+            need,
+            [](const Node& node, ll value) {
+                return node.sum < value;
+            }
+        );
+
+        if (it != right.end() && it->sum == need) {
+            answerLeft = mask;
+            answerRight = it->mask;
+
+            return true;
+        }
+
+        return false;
+    }
+
+    // - 부호 선택
+    if (dfsLeft(i + 1, sum - A[i], mask)) {
+        return true;
+    }
+
+    // + 부호 선택
+    if (dfsLeft(i + 1, sum + A[i], mask | (1u << i))) {
+        return true;
+    }
+
+    return false;
+}
+
 int main() {
     ios::sync_with_stdio(false);
     cin.tie(nullptr);
@@ -53,10 +113,6 @@ int main() {
     cin >> T;
 
     while (T--) {
-        int N;
-        ll K;
-        ll A[35];
-
         cin >> N;
 
         for (int i = 0; i < N; i++) {
@@ -65,75 +121,34 @@ int main() {
 
         cin >> K;
 
-        int n1 = N / 2;
-        int n2 = N - n1;
+        n1 = N / 2;
+        n2 = N - n1;
 
-        unsigned int size2 = 1u << n2;
+        right.clear();
+        right.reserve(1u << n2);
 
-        vector<Node> right;
-        right.reserve(size2);
+        // 오른쪽 부호 조합 생성
+        dfsRight(0, 0, 0);
 
-        for (unsigned int mask = 0; mask < size2; mask++) {
-            ll sum = 0;
-
-            for (int i = 0; i < n2; i++) {
-                if (mask & (1u << i)) {
-                    sum += A[n1 + i];
-                } else {
-                    sum -= A[n1 + i];
-                }
+        // 오른쪽 합을 기준으로 오름차순 정렬
+        sort(right.begin(), right.end(),
+            [](const Node& a, const Node& b) {
+                return a.sum < b.sum;
             }
+        );
 
-            right.push_back({sum, mask});
-        }
-
-        sort(right.begin(), right.end(), [](const Node& a, const Node& b) {
-            return a.sum < b.sum;
-        });
-
-        unsigned int size1 = 1u << n1;
-
-        bool found = false;
-        unsigned int answerLeft = 0;
-        unsigned int answerRight = 0;
-
-        for (unsigned int mask = 0; mask < size1; mask++) {
-            ll sum = 0;
-
-            for (int i = 0; i < n1; i++) {
-                if (mask & (1u << i)) {
-                    sum += A[i];
-                } else {
-                    sum -= A[i];
-                }
-            }
-
-            ll need = K - sum;
-
-            auto it = lower_bound(
-                right.begin(),
-                right.end(),
-                need,
-                [](const Node& node, ll value) {
-                    return node.sum < value;
-                }
-            );
-
-            if (it != right.end() && it->sum == need) {
-                found = true;
-                answerLeft = mask;
-                answerRight = it->mask;
-                break;
-            }
-        }
+        // 왼쪽 부호 조합 생성 및 정답 탐색
+        bool found = dfsLeft(0, 0, 0);
 
         if (!found) {
             cout << "There is no solution.\n";
-        } else {
+        }
+        else {
             for (int i = 0; i < n1; i++) {
                 if (answerLeft & (1u << i)) {
                     cout << "+(" << A[i] << ")";
-                } else {
+                }
+                else {
                     cout << "-(" << A[i] << ")";
                 }
             }
@@ -141,7 +156,8 @@ int main() {
             for (int i = 0; i < n2; i++) {
                 if (answerRight & (1u << i)) {
                     cout << "+(" << A[n1 + i] << ")";
-                } else {
+                }
+                else {
                     cout << "-(" << A[n1 + i] << ")";
                 }
             }
