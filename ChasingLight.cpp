@@ -34,7 +34,7 @@ int main() {
 
     const ll NEG = -(1LL << 60);
     vector<ll> dp(N, NEG);
-
+//NEG는 해당 빛의 종료 시간 이내에 도달하는 유효한 경로가 아직 발견되지 않았음을 의미
     ll ans = 0;
 
     for (int i = 0; i < N; i++) {
