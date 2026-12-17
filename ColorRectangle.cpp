@@ -62,4 +62,3 @@ int main() {
 
     cout << answer << "\n";
 }
-g
