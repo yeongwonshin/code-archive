@@ -49,3 +49,38 @@ int main() {
 
     return 0;
 }
+/*#include <bits/stdc++.h>
+using namespace std;
+using ll = long long;
+struct Meeting{
+   ll s, e, p; 
+};
+int N;
+
+int main(){
+    ios::sync_with_stdio(0);
+    cin.tie(0);
+   cin>>N;
+   vector<Meeting>m(N);
+   for(int i=0;i<N;i++)cin>>m[i].s>>m[i].e>>m[i].p;
+   sort(m.begin(), m.end(), [](const Meeting&a, const Meeting &b){
+     return a.e<b.e;
+   });
+
+   vector<ll>dp(N+1, 0);
+   for(int i=1;i<=N;i++){
+    int j = upper_bound(m.begin(), m.end(), m[i-1].s, [](ll val, const Meeting &a){
+        return val<a.e;
+    })- m.begin();
+//upper_bound는 lower와 달리, 매개 변수와 return 수식 모두에서 val을 먼저 써야.
+    dp[i]=max(dp[i-1], dp[j]+m[i-1].p);
+   }
+   cout<<dp[N]<<'\n';
+    return 0;
+}
+
+
+
+
+
+*/
