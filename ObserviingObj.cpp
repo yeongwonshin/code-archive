@@ -76,6 +76,9 @@ int main() {
 
     return 0;
 }
+
+//이 문제는 탐색 순서가 중요한 것이 아니라, 시작 정점에서 도달할 수 있는 모든 정점을 
+//찾는 것이 중요하기 때문에 DFS로도 풀 수 있다.
 /*#include <bits/stdc++.h>
 using namespace std;
 using ll = long long;
